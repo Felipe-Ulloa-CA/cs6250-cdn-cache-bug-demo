@@ -1,0 +1,20 @@
+Demo Title:
+CDN Cache Correctness & Personalization Vulnerability Demo
+
+Tutorial/Lab Extended:
+BuzzStream CDN Tutorial — Option 3, Direction B: Personalized Content and Cache-Key Bugs
+
+Overview and Motivation:
+I extended the CS 6250 BuzzStream CDN resilience lab to demonstrate how an incomplete NGINX cache key can cause personalized content to be delivered to the wrong user.
+
+The vulnerable configuration uses $uri, which ignores query parameters. As a result, requests for /videos/news.mp4?user=alice and /videos/news.mp4?user=bob map to the same cache entry, and Bob receives Alice's cached response. The corrected configuration uses $request_uri, producing separate cache entries for the two user contexts.
+
+The demo includes automated assertions for HTTP status, X-Cache-Status, X-Cache-Key, and the user value in the JSON response. It also discusses the trade-off between cache isolation and cache fragmentation.
+
+GitHub Repository:
+https://github.com/<YOUR-GITHUB-USERNAME>/cs6250-cdn-cache-bug-demo
+
+Walkthrough Video:
+https://youtu.be/<YOUR-VIDEO-ID>
+
+Both the repository and video are publicly accessible.

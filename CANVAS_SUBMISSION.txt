@@ -1,0 +1,8 @@
+GitHub Repository Link:
+https://github.com/<YOUR-GITHUB-USERNAME>/cs6250-cdn-cache-bug-demo
+
+Public Walkthrough Video Link:
+https://youtu.be/<YOUR-VIDEO-ID>
+
+Public Ed Discussions Post Link:
+https://edstem.org/us/courses/<COURSE-ID>/discussion/<POST-ID>
