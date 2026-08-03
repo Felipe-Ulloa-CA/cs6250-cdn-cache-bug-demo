@@ -1,0 +1,39 @@
+services:
+  origin-a:
+    image: openresty/openresty:alpine
+    volumes:
+      - ./lua:/etc/nginx/lua:ro
+      - ./nginx/nginx.origin.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "18082:80"
+
+  origin-b:
+    image: openresty/openresty:alpine
+    volumes:
+      - ./lua:/etc/nginx/lua:ro
+      - ./nginx/nginx.origin.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "18083:80"
+
+  edge:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.edge.conf:/etc/nginx/conf.d/default.conf:ro
+      - edge-cache:/var/cache/nginx
+    ports:
+      - "18081:80"
+    depends_on:
+      - origin-a
+      - origin-b
+
+  loadbalancer:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.loadbalancer.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "18080:80"
+    depends_on:
+      - edge
+
+volumes:
+  edge-cache:
