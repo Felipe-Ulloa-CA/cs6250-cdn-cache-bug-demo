@@ -1,0 +1,39 @@
+{
+  "name": "CS 6250 CDN Demo",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "privileged": true,
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "forwardPorts": [
+    18080,
+    18081,
+    18082,
+    18083
+  ],
+  "portsAttributes": {
+    "18080": {
+      "label": "CDN Load Balancer",
+      "onAutoForward": "notify"
+    },
+    "18081": {
+      "label": "CDN Edge",
+      "onAutoForward": "silent"
+    },
+    "18082": {
+      "label": "Origin A",
+      "onAutoForward": "silent"
+    },
+    "18083": {
+      "label": "Origin B",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash -n release-students/05-resilience/scripts/demo.sh",
+  "remoteUser": "vscode"
+}
